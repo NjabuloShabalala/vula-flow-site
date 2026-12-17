@@ -1,52 +1,43 @@
 # VulaFlow website
 
-The public site at https://vulaflowsa.co.za. Plain HTML, CSS and a little JavaScript. No build step.
+This is the code for vulaflowsa.co.za. It's a simple site made of plain HTML and CSS files with a bit of JavaScript. There's nothing to install or build. What you see in these files is what goes live.
 
-## Pages
+## What's here
 
-- `index.html` is the home page. It plays a short scroll story, then offers two doors: buyers and suppliers
-- `buyers.html` is the corporate buyer page
-- `suppliers.html` is the SME supplier page
-- `signup.html` is the early access sign-up, with separate fields for buyers and suppliers
-- `privacy.html` is the privacy notice (POPIA)
-- `terms.html` is the terms and conditions
-- `404.html` is shown for any address that does not exist. Search engines are told not to list it
+The site has seven pages:
 
-## Styles and scripts
+- `index.html` is the home page. As you scroll, the VulaFlow name breaks apart into documents, and those turn into two doors: one for buyers and one for suppliers.
+- `buyers.html` is for companies looking for suppliers.
+- `suppliers.html` is for small businesses who want to sell to those companies.
+- `signup.html` is where people join the early access list. Buyers and suppliers get different questions.
+- `privacy.html` explains how we handle people's information.
+- `terms.html` has the terms and conditions.
+- `404.html` is what people see if they type an address that doesn't exist.
 
-- `styles.css` holds the shared colours and base styles
-- `landing.css` styles the home page and its scroll story
-- `polish.css` holds finishing touches for the buyer, supplier, sign-up, privacy and terms pages
-- `landing.js` runs the home page scroll story, and loads the buyer and supplier pages early when a visitor is about to open one
-- `motion.js` fades sections in as you scroll the buyer, supplier and sign-up pages, and handles the transition from one page to the next
+The look of the site comes from three stylesheets. `styles.css` sets the colours and basics for every page. `landing.css` is only for the home page. `polish.css` adds small finishing touches to the other pages.
 
-Both scripts do nothing if the visitor has asked their device for reduced motion, or if JavaScript is off. The pages then show as plain stacked sections, with nothing hidden.
+There are also two small scripts. `landing.js` runs the scroll animation on the home page. `motion.js` makes sections fade in gently as you scroll the other pages, and smooths the move from one page to the next. If someone has turned on reduced motion on their phone or computer, or JavaScript is switched off, neither script does anything and the pages simply show as normal.
 
-## Other files
+Everything else is supporting material. The `fonts` folder holds the two typefaces we use, Jost and Caprasimo, along with their licences. `favicon.svg` is the small icon in the browser tab. `logo-512.png` is the logo Google may show, and `og-image.png` is the picture that appears when someone shares a link on WhatsApp or LinkedIn. `sitemap.xml` and `robots.txt` help search engines find the pages. `vercel.json` holds a couple of settings for the hosting.
 
-- `fonts/` holds the Jost and Caprasimo fonts, served from this site, with their licences (`OFL-*.txt`)
-- `favicon.svg` is the browser tab icon, `logo-512.png` is the logo search engines show, and `og-image.png` is the preview image shown when a link is shared
-- `sitemap.xml` and `robots.txt` tell search engines which pages to index
-- `vercel.json` sends `/index.html` to `/` and lets browsers keep the fonts for a year
+## Changing words on the site
 
-## Editing text
+Open the page you want on GitHub, click the pencil icon, make your change and press Commit changes. The live site updates by itself in about a minute.
 
-Open the file on GitHub, click the pencil icon, change the words and press Commit changes. Vercel redeploys on its own within about a minute.
+A few things are easy to forget:
 
-If you change `privacy.html` or `terms.html`, update the "Last updated" date at the top of that page.
+- If you change the privacy or terms page, change the "Last updated" date at the top of it too.
+- If you add a new page, add its address to `sitemap.xml` so search engines know about it. It's easiest to copy the top section of an existing page and change the title and description to suit.
+- If you change the questions on the sign-up form, update the "What we collect" part of the privacy page so it still matches.
 
-If you add a page, add it to `sitemap.xml` and copy the head tags from an existing page (title, description, canonical link and share preview), changing them to suit.
+## How sign-ups reach us
 
-## The sign-up form
+When someone fills in the sign-up form, it goes to a service called Web3Forms, which sends it to us by email. The form's key is near the bottom of `signup.html`, on the line that starts with `var WEB3FORMS_KEY`. It's fine for this key to be visible, since that's how Web3Forms is meant to work.
 
-Sign-ups go to Web3Forms, which emails them on. The Access Key is set in `signup.html` (the line `var WEB3FORMS_KEY` near the bottom). The key is meant to be visible in the page, so this is safe.
+If something goes wrong while sending, the visitor sees a message asking them to try again or email hello@vulaflowsa.co.za. And if the key is ever removed, the form opens the visitor's email app with their details already filled in, so we don't lose anyone.
 
-- If sending fails, the form shows an error and asks the visitor to try again or write to hello@vulaflowsa.co.za
-- If the key is ever emptied, the form instead opens a pre-filled email to hello@vulaflowsa.co.za, so no sign-up is lost
-- A hidden field catches spam bots, and visitors must tick the consent box before sending
+The form also has a hidden trap for spam bots, and nobody can send it without ticking the consent box.
 
-If you change what the form asks for, update section 3 of `privacy.html` ("What we collect") to match.
+## Going live
 
-## Putting changes live
-
-Every commit to the repository's main branch redeploys the site on Vercel.
+Anything committed to the main branch goes live on its own. Vercel picks it up and updates the site, so there's nothing else to do.
